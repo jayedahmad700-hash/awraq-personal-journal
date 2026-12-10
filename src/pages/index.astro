@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { allArticles, labels } from '../utils';
+const all = await allArticles(); const feat = all.find(a=>a.data.featured) ?? all[0];
+---
+<Base title="Words, Thoughts & Reflections">
+<section class="hero"><div class="wrap">
+<p class="kicker">Jayed Ahmad · Talibul Ilm · Writer · Researcher</p>
+<h1>Words, Thoughts &amp; Reflections.</h1>
+<p>A personal journal of writings, research, stories and reflections.</p>
+<a href="/articles/">Explore writings →</a></div></section>
+{feat && <section class="wrap"><p class="kicker" style="margin-top:2rem">Featured</p><Card a={feat}/></section>}
+<section class="wrap"><h2>Latest Writings</h2><div class="grid">{all.map(a=><Card a={a}/>)}</div></section>
+<section class="wrap"><h2>Browse by Category</h2>
+<div class="cats">{Object.entries(labels).map(([k,v])=><a href={`/${k}/`}>{v}</a>)}</div></section>
+<section class="wrap"><h2>About the Author</h2>
+<p>Jayed Ahmad is a student at Al-Azhar University, Cairo, Egypt, working as a writer, researcher, organizer, designer and IT professional. <a href="/about/">Read more</a></p></section>
+</Base>

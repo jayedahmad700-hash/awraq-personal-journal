@@ -1,0 +1,18 @@
+---
+title: "বই, মানুষ ও স্মৃতির শহর"
+excerpt: "নমুনা লেখা: এটি শুধু প্রদর্শনীর জন্য তৈরি।"
+category: memories
+tags: [demo]
+date: 2026-04-01
+lang: bn
+cover: /images/cover-4.svg
+coverAlt: "নমুনা প্লেসহোল্ডার ছবি"
+coverCaption: "Placeholder image"
+featured: false
+readingTime: 2
+---
+> **নমুনা লেখা (Demonstration content):** এটি কেবল নকশা পরীক্ষার জন্য।
+
+এখানে লেখকের প্রকৃত লেখা বসবে। নিচে একটি আরবি উদ্ধৃতির নমুনা:
+
+<div class="ar" lang="ar" dir="rtl">اطلبوا العلم من المهد إلى اللحد</div>

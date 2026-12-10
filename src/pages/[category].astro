@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { categories } from '../content.config';
+import { allArticles, labels } from '../utils';
+export function getStaticPaths(){ return categories.map(c=>({params:{category:c}})); }
+const { category } = Astro.params;
+const items = (await allArticles()).filter(a=>a.data.category===category);
+---
+<Base title={labels[category!]}><div class="wrap"><h1>{labels[category!]}</h1>
+{items.length? <div class="grid">{items.map(a=><Card a={a}/>)}</div> : <p>No writings here yet.</p>}</div></Base>

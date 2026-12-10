@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { labels } from '../utils';
+const { title, description='A personal archive of words, thoughts and reflections.', lang='en', image='/images/cover-1.svg', type='website' } = Astro.props;
+const site = Astro.site ?? new URL('https://awraq-personal-journal.pages.dev');
+const canonical = new URL(Astro.url.pathname, site);
+const imageUrl = new URL(image, site);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F5F1E8">
+  <title>{title} | AWRAQ | أوراق</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical.href}>
+  <meta property="og:site_name" content="AWRAQ | أوراق">
+  <meta property="og:title" content={`${title} | AWRAQ`}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content={type}>
+  <meta property="og:url" content={canonical.href}>
+  <meta property="og:image" content={imageUrl.href}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="AWRAQ RSS" href="/rss.xml">
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <script is:inline>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="AWRAQ home">AWRAQ <span lang="ar">أوراق</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="/articles/">All Writings</a>
+        <a href="/essays/">Essays</a>
+        <a href="/stories/">Stories</a>
+        <a href="/research/">Research</a>
+        <a href="/translations/">Translations</a>
+        <a href="/about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="search-link" href="/search/" aria-label="Search writings">⌕</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><a class="footer-brand" href="/">AWRAQ | أوراق</a><p>A personal literary journal by Jayed Ahmad.</p></div>
+      <div class="footer-links"><a href="/articles/">Writings</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/rss.xml">RSS</a></div>
+      <p class="copyright">© {new Date().getFullYear()} Jayed Ahmad. All rights reserved.</p>
+    </div>
+  </footer>
+  <script is:inline>
+    const root=document.documentElement;
+    const themeButton=document.getElementById('theme-toggle');
+    themeButton?.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}});
+    const menuButton=document.getElementById('menu-toggle');
+    const nav=document.getElementById('primary-nav');
+    menuButton?.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav?.classList.toggle('is-open',open)});
+  </script>
+</body>
+</html>

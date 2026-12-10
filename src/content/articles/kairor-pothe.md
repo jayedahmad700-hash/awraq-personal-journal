@@ -1,0 +1,18 @@
+---
+title: "কায়রোর পথে"
+excerpt: "নমুনা লেখা: এটি শুধু প্রদর্শনীর জন্য তৈরি।"
+category: travel
+tags: [demo]
+date: 2026-02-01
+lang: bn
+cover: /images/cover-2.svg
+coverAlt: "নমুনা প্লেসহোল্ডার ছবি"
+coverCaption: "Placeholder image"
+featured: false
+readingTime: 2
+---
+> **নমুনা লেখা (Demonstration content):** এটি কেবল নকশা পরীক্ষার জন্য।
+
+এখানে লেখকের প্রকৃত লেখা বসবে। নিচে একটি আরবি উদ্ধৃতির নমুনা:
+
+<div class="ar" lang="ar" dir="rtl">اطلبوا العلم من المهد إلى اللحد</div>

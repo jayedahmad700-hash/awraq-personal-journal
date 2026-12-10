@@ -1,0 +1,10 @@
+---
+import { labels, fmt } from '../utils';
+const { a } = Astro.props; const d = a.data;
+---
+<article class="card" lang={d.lang}>
+{d.cover && <a href={`/articles/${a.id}/`}><img src={d.cover} alt={d.coverAlt} loading="lazy"></a>}
+<p class="kicker">{labels[d.category]}</p>
+<h3><a href={`/articles/${a.id}/`} style="text-decoration:none">{d.title}</a></h3>
+<p class="meta">{fmt(d.date)}</p><p>{d.excerpt}</p>
+</article>

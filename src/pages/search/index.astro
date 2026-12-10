@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allArticles } from '../../utils';
+const articles = await allArticles();
+const index = articles.map((a) => ({ title: a.data.title, excerpt: a.data.excerpt, category: a.data.category, tags: a.data.tags, url: `/articles/${a.id}/`, date: a.data.date.toISOString().slice(0, 10) }));
+---
+<Base title="Search Writings" description="Search essays, stories, research and reflections in AWRAQ.">
+  <section class="wrap page-intro search-page">
+    <p class="eyebrow">THE ARCHIVE</p><h1>Search the writings</h1>
+    <p class="intro-copy">Find an article by title, subject, category or keyword.</p>
+    <label class="search-label" for="article-search">Search articles</label>
+    <input id="article-search" class="search-input" type="search" placeholder="Type a title or keyword…" autocomplete="off">
+    <p id="search-count" class="meta" aria-live="polite">{articles.length} writings in the archive</p>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+    <noscript><p>Search requires JavaScript. Browse <a href="/articles/">all writings</a> instead.</p></noscript>
+  </section>
+  <script define:vars={{ index }}>
+    const input = document.querySelector('#article-search');
+    const results = document.querySelector('#search-results');
+    const count = document.querySelector('#search-count');
+    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const render = (items) => {
+      count.textContent = `${items.length} ${items.length === 1 ? 'writing' : 'writings'} found`;
+      results.innerHTML = items.length ? items.map(a => `<article class="search-result"><p class="eyebrow">${esc(a.category.replaceAll('-', ' '))} · ${esc(a.date)}</p><h2><a href="${esc(a.url)}">${esc(a.title)}</a></h2><p>${esc(a.excerpt)}</p></article>`).join('') : '<p class="empty-state">No matching writings. Try another keyword.</p>';
+    };
+    render(index);
+    input.addEventListener('input', () => { const q = input.value.trim().toLocaleLowerCase(); render(q ? index.filter(a => [a.title, a.excerpt, a.category, ...(a.tags || [])].join(' ').toLocaleLowerCase().includes(q)) : index); });
+  </script>
+</Base>
