@@ -1,0 +1,44 @@
+media:
+  input: public/images
+  output: /images
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, category, date, draft]
+      primary: title
+      sort: [date]
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: subtitle, label: Subtitle, type: string}
+      - {name: excerpt, label: Excerpt, type: text, required: true}
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [essays, stories, memories, research, translations, islamic-studies, travel, reflections]
+      - {name: tags, label: Tags, type: string, list: true}
+      - {name: date, label: Publication date, type: date, required: true}
+      - {name: updated, label: Updated date, type: date}
+      - {name: author, label: Author, type: string, default: Jayed Ahmad}
+      - name: lang
+        label: Language
+        type: select
+        default: bn
+        options:
+          values: [bn, en, ar]
+      - {name: cover, label: Cover image, type: image}
+      - {name: coverAlt, label: Cover alt text, type: string}
+      - {name: coverCaption, label: Cover caption, type: string}
+      - {name: coverCredit, label: Cover credit, type: string}
+      - {name: featured, label: Featured, type: boolean, default: false}
+      - {name: draft, label: Draft, type: boolean, default: false}
+      - {name: readingTime, label: Reading time (min), type: number}
+      - {name: seoTitle, label: SEO title, type: string}
+      - {name: seoDescription, label: SEO description, type: text}
+      - {name: body, label: Content, type: rich-text}
